@@ -1,25 +1,28 @@
 /*
- * Alliances & enterprise models in UK infrastructure — OUTLINE / SKETCH.
+ * Enterprise models (and alliances) in UK infrastructure — OUTLINE / SKETCH.
+ * Shown on the "Enterprise" tab. Scottish Water and National Grid examples are researched
+ * (see data/clients.js); the rest is still outline.
  *
  * Primary source: Project 13 (ICE-backed industry initiative) — https://www.project13.info/
- * Status: first-pass outline written from general knowledge of Project 13.
- * Anything with `verify: true` or "TO RESEARCH" still needs checking against
- * the Project 13 publications before relying on it.
+ * Status (Dec 2026): pillar names, roles, adopters and example members are checked
+ * against published sources. project13.info and ice.org.uk block automated access,
+ * so the one-line pillar descriptions remain paraphrases (`verify: true`).
  */
 
 window.ALLIANCES = {
   intro: {
-    title: "Alliances & enterprises in UK infrastructure",
+    title: "Enterprise models in UK infrastructure",
     lede: "How infrastructure owners and their supply chains are moving from one-off, transactional contracts towards long-term collaborative alliances and 'enterprises' — the model championed by Project 13.",
     sources: [
-      { title: "Project 13 — official site", url: "https://www.project13.info/", kind: "official" }
+      { title: "Project 13 — official site", url: "https://www.project13.info/", kind: "official" },
+      { title: "ICE — exploring Project 13 principles", url: "https://ice.org.uk/news-views-insights/inside-infrastructure/exploring-project-13-principles", kind: "other" },
+      { title: "Project 13 — adopters double in number in 2020", url: "https://www.project13.info/news/project-13-adopters-double-in-number-in-2020-r12/", kind: "official" }
     ]
   },
 
   /* Section 1 — what Project 13 is */
   project13: {
-    summary: "Project 13 is an industry-led initiative, supported by the Institution of Civil Engineers (ICE), that sets out a new business model for delivering and operating infrastructure. It argues that the traditional transactional model — owners buying from tiers of contractors through lowest-price competition — produces poor outcomes, low productivity and thin margins, and proposes instead an 'enterprise' built around long-term relationships, shared outcomes and a capable owner.",
-    verify: true,
+    summary: "Project 13 is an industry-led initiative, supported by the Institution of Civil Engineers (ICE), that sets out a new business model for delivering and operating infrastructure. It argues that the traditional transactional model — owners buying from tiers of contractors through lowest-price competition — produces poor outcomes, low productivity and thin margins, and proposes instead an 'enterprise' built around long-term relationships, shared outcomes and a capable owner. It is organised around five pillars and 16 principles, and by 2020 had 13 adopter programmes including Anglian Water, National Grid's London Power Tunnels, Sellafield, the Environment Agency, Network Rail's Transpennine Route Upgrade and Sydney Water.",
     keyIdeas: [
       "Shift from transactions to enterprises: an owner and its key suppliers act as a single, long-term organisation focused on outcomes for the asset and its users.",
       "Value over cost: incentives tied to whole-life performance, not just capex delivered at lowest bid price.",
@@ -36,11 +39,10 @@ window.ALLIANCES = {
     roles: [
       { name: "Owner",      text: "The client / asset owner who sets outcomes and leads the enterprise." },
       { name: "Integrator", text: "Plans and integrates the work of all partners across the programme; may be in-house or a supply-chain partner." },
-      { name: "Advisors",   text: "Design, engineering and specialist advisers." },
-      { name: "Partners",   text: "Long-term delivery partners (typically main contractors) with a stake in enterprise outcomes." },
-      { name: "Suppliers",  text: "Specialist and tier-2/3 suppliers brought in early under longer-term arrangements." }
+      { name: "Advisers",   text: "Design, engineering and specialist advisers." },
+      { name: "Suppliers",  text: "Contractors and specialist suppliers with a long-term stake in enterprise outcomes; they can also act as advisers when engaged early." }
     ],
-    rolesVerify: true
+    rolesVerify: false
   },
 
   /* Section 2 — model comparison table */
@@ -52,9 +54,9 @@ window.ALLIANCES = {
       { label: "Duration",          cells: ["Single project", "Programme / regulatory period (often 5 years)", "Long-term (multiple periods); persistent organisation"] },
       { label: "Incentives",        cells: ["Margin on cost / claims", "Collective performance vs. targets", "Whole-life value and asset/customer outcomes"] },
       { label: "Owner role",        cells: ["Buyer / contract administrator", "Alliance member / leader", "Capable owner leading an integrated enterprise"] },
-      { label: "Typical examples",  cells: ["Many one-off civils contracts", "Rail upgrade alliances, water capital alliances", "Anglian Water @one, Sellafield, Scottish Water enterprise (TO VERIFY)"] }
+      { label: "Typical examples",  cells: ["Many one-off civils contracts", "Rail upgrade alliances, water capital alliances", "Scottish Water Enterprise, National Grid Great Grid Partnership, Anglian Water @one, Sellafield Programme and Project Partners"] }
     ],
-    note: "Generalised comparison for orientation — TO RESEARCH: align terminology with Project 13 and NEC4 Alliance Contract guidance."
+    note: "Generalised comparison for orientation; the wording is not taken from Project 13 or NEC4 Alliance Contract guidance."
   },
 
   /* Section 3 — examples (link to dashboard projects where possible) */
@@ -63,21 +65,28 @@ window.ALLIANCES = {
       name: "@one Alliance (Anglian Water)",
       sector: "water",
       owner: "Anglian Water",
-      members: "TO RESEARCH (contractor & consultant partners)",
-      summary: "Long-running capital delivery alliance for Anglian Water, widely cited as an early adopter and inspiration for Project 13.",
-      p13: "Early adopter (TO VERIFY)",
+      members: "Anglian Water, Balfour Beatty, Barhale, Binnies, Mott MacDonald Bentley, MWH Treatment, Skanska, Sweco",
+      summary: "Capital delivery alliance running for more than 20 years. All partners recommitted for AMP8 (2025–30), with Binnies rejoining from April 2024, to deliver a record £2.6bn package of investment.",
+      p13: "Early Adopter — Anglian Water's capital delivery alliances were one of the first four",
       projects: [],
-      refs: [{ title: "Anglian Water", url: "https://www.anglianwater.co.uk/", kind: "official" }]
+      refs: [
+        { title: "Anglian Water — @one Alliance to deliver £2.6bn package", url: "https://www.anglianwater.co.uk/news/anglian-waters-one-alliance-to-deliver-2.6-billion-package-of-investment", kind: "official" },
+        { title: "Project 13 — adopters", url: "https://www.project13.info/news/project-13-adopters-double-in-number-in-2020-r12/", kind: "official" }
+      ]
     },
     {
       name: "Scottish Water enterprise (2027–2033)",
       sector: "water",
       owner: "Scottish Water",
-      members: "Stantec (primary designer), M Group Water (asset delivery partner) — preferred bidders",
-      summary: "Long-term enterprise model expected to deliver around a third of Scottish Water's 2027–33 investment.",
-      p13: "Described as an enterprise model (alignment with P13 TO VERIFY)",
+      members: "Primary designers: Stantec, AECOM. Asset delivery partners: M Group Water, Mott MacDonald Bentley, Farrans, WGM Engineering, Ross-Shire Engineering",
+      summary: "'The Enterprise' (Delivery Vehicle 4): integrated teams of designers, delivery partners and embedded Scottish Water staff delivering about a third of SR27 investment (est. £2.5bn), to 2033 with a six-year extension option (£5–9bn potential). Outcome-based incentives at programme and Enterprise level. Piloted on the £500m Improving Urban Waters programme.",
+      p13: "Called an enterprise model by Scottish Water and WICS; not on the Project 13 adopter lists found",
+      client: "sw",
       projects: ["sw-investment-2027-33"],
-      refs: [{ title: "Stantec — preferred bidder announcement", url: "https://www.stantec.com/en/news/2026/scottish-water-names-stantec-preferred-bidder-deliver-multibillion-pound-transformation-water-wastewater-infrastructure", kind: "other" }]
+      refs: [
+        { title: "Scottish Water — preferred bidders (Dec 2025)", url: "https://www.scottishwater.co.uk/about-us/news-and-views/2025/12/181225-scottish-water-confirms-preferred-bidders", kind: "official" },
+        { title: "Find a Tender — Enterprise contract notice", url: "https://www.find-tender.service.gov.uk/Notice/038070-2024", kind: "gov" }
+      ]
     },
     {
       name: "East West Rail Alliance",
@@ -85,7 +94,7 @@ window.ALLIANCES = {
       owner: "Network Rail / East West Railway Company",
       members: "Network Rail, Atkins, Laing O'Rourke, VolkerRail",
       summary: "Alliance that delivered Connection Stage 1 (Bicester – Bletchley) of East West Rail.",
-      p13: "TO RESEARCH",
+      p13: "No Project 13 link found",
       projects: ["east-west-rail"],
       refs: [{ title: "East West Rail", url: "https://eastwestrail.co.uk/", kind: "official" }]
     },
@@ -93,11 +102,13 @@ window.ALLIANCES = {
       name: "Transpennine Route Upgrade alliances",
       sector: "rail",
       owner: "Network Rail",
-      members: "TO RESEARCH (route-section alliances with industry partners)",
-      summary: "TRU is delivered through route-section alliances between Network Rail and industry partners.",
-      p13: "TO RESEARCH",
+      members: "TRU West (Manchester–Leeds): Network Rail, Amey, BAM, Arup, Siemens. TRU East (Leeds–York): Network Rail, VolkerRail, Murphy, Siemens Mobility, SYSTRA",
+      summary: "TRU is delivered through two route-section alliances, first contracted in 2017, that integrate at programme level.",
+      p13: "Listed as a Project 13 adopter (2020)",
       projects: ["tru"],
-      refs: [{ title: "Transpennine Route Upgrade — Wikipedia", url: "https://en.wikipedia.org/wiki/Transpennine_Route_Upgrade", kind: "wiki" }]
+      refs: [
+        { title: "Network Rail — contracts awarded to two alliances", url: "https://www.networkrailmediacentre.co.uk/news/network-rail-awards-contracts-to-two-alliances-as-industry-supports-partnership-for-britains-prosperity", kind: "official" },
+        { title: "VolkerRail — TRU East Alliance", url: "https://www.volkerrail.co.uk/en/news/tru-east-alliance-completes-major-upgrades-will-transform-train-travel-north-england", kind: "other" },{ title: "Transpennine Route Upgrade — Wikipedia", url: "https://en.wikipedia.org/wiki/Transpennine_Route_Upgrade", kind: "wiki" }]
     },
     {
       name: "A14 Integrated Delivery Team",
@@ -105,7 +116,7 @@ window.ALLIANCES = {
       owner: "Highways England (now National Highways)",
       members: "Costain, Skanska, Balfour Beatty, with Atkins and Jacobs",
       summary: "Integrated client/contractor team that delivered the A14 Cambridge to Huntingdon scheme ahead of schedule.",
-      p13: "TO RESEARCH",
+      p13: "No Project 13 link found",
       projects: ["a14-cambridge-huntingdon"],
       refs: [{ title: "A14 road (England) — Wikipedia", url: "https://en.wikipedia.org/wiki/A14_road_(England)", kind: "wiki" }]
     },
@@ -113,21 +124,29 @@ window.ALLIANCES = {
       name: "Great Grid Partnership (National Grid)",
       sector: "energy",
       owner: "National Grid Electricity Transmission",
-      members: "TO RESEARCH (partners for the Great Grid Upgrade programme)",
-      summary: "Partnership model for delivering the Great Grid Upgrade's portfolio of transmission projects.",
-      p13: "TO RESEARCH",
+      members: "Design & consenting: AECOM Arup JV, WSP. Construction: Laing O'Rourke, Morgan Sindall Infrastructure, Morrison Energy Services, Murphy, Omexom / Taylor Woodrow (OTW)",
+      summary: "Launched May 2024 as a 'collaborative enterprise model': seven supply-chain partners working with NGET to design, consent and build the first nine ASTI projects of the Great Grid Upgrade, within a £9bn supply-chain framework. A main Enterprise Agreement with NEC4 call-off packages; eight years, extendable to twelve; partners earn profit mainly through a shared programme-level incentive. Fourteen projects by December 2026.",
+      p13: "Built on Project 13 principles (National Grid's GGP annual report, Dec 2026); National Grid's London Power Tunnels was an Early Adopter",
+      client: "ng",
       projects: ["norwich-tilbury", "sea-link", "bramford-twinstead", "yorkshire-green", "north-humber-high-marnham", "grimsby-walpole"],
-      refs: [{ title: "National Grid — The Great Grid Upgrade", url: "https://www.nationalgrid.com/the-great-grid-upgrade", kind: "official" }]
+      refs: [
+        { title: "National Grid — Great Grid Partnership", url: "https://www.nationalgrid.com/responsibility/great-grid-partnership", kind: "official" },
+        { title: "AECOM — Great Grid Partnership", url: "https://aecom.com/projects/great-grid-partnership-enabling-the-uks-energy-transition/", kind: "other" }
+      ]
     },
     {
       name: "Sellafield programme partnerships",
       sector: "energy",
       owner: "Sellafield Ltd (NDA)",
-      members: "TO RESEARCH",
-      summary: "Long-term programme and project partnerships for decommissioning work at Sellafield, often cited as a Project 13 adopter.",
-      p13: "Adopter (TO VERIFY)",
+      members: "Sellafield Ltd with KBR (integration), Amentum — formerly Jacobs (design & engineering), Morgan Sindall Infrastructure (civils), Altrad Babcock — formerly Doosan Babcock (process construction)",
+      summary: "The Programme and Project Partners (PPP), appointed in May 2019 for 20 years to deliver Sellafield's major projects; forecast spend of about £7bn over its life. Uses NEC4 cost-reimbursable contracts with bespoke incentives.",
+      p13: "Project 13 enterprise framework (adopter)",
       projects: [],
-      refs: []
+      refs: [
+        { title: "GOV.UK — Sellafield Ltd awards 20-year project partnership", url: "https://www.gov.uk/government/news/sellafield-ltd-awards-20-year-project-partnership", kind: "gov" },
+        { title: "GOV.UK — Sellafield Ltd major frameworks and contracts", url: "https://www.gov.uk/government/publications/sellafield-ltd-major-frameworks-and-contracts/sellafield-ltd-major-frameworks-and-contracts", kind: "gov" },
+        { title: "NEC — Sellafield PPP framework", url: "https://www.neccontract.com/projects/sellafield-programme-and-project-partners-ppp-framework-uk", kind: "other" }
+      ]
     }
   ],
 
@@ -147,9 +166,9 @@ window.ALLIANCES = {
 
   /* Section 5 — research backlog for this tab */
   todo: [
-    "Pull definitions, pillars and roles directly from Project 13 publications and cite page-level sources.",
-    "Build a list of confirmed Project 13 adopters / Early Adopters network members.",
-    "Capture each alliance's members, value, duration, contract form (NEC4 ALC, etc.) and performance claims.",
+    "Check the one-line pillar descriptions against the Project 13 Blueprint by hand (the site blocks automated access).",
+    "Find a current Project 13 adopter list — the latest found is from 2020 (13 programmes).",
+    "Capture value, duration and contract form for the East West Rail Alliance and A14 Integrated Delivery Team.",
     "Add case studies with outcomes (cost, schedule, carbon) and links to independent evaluations."
   ]
 };

@@ -88,6 +88,39 @@
   .sector-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 3px; vertical-align: 0; }
   .theme-bar { border-left: 4px solid var(--c); }
   .pill-kind { font-size: 11px; color: var(--text-secondary); border: 1px solid var(--border); border-radius: 4px; padding: 0 6px; }
+  .tabs .sep { width: 1px; background: var(--border); margin: 8px 12px; }
+  /* client focus pages */
+  .facts-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+  .fact-card { padding: 10px 14px; }
+  .fact-card .fv { font-size: 17px; font-weight: 600; }
+  .fact-card .fn { font-size: 11px; margin-top: 2px; }
+  .cl-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0 32px; align-items: start; }
+  .cl-grid section > h2:first-child, .cl-grid section > h3:first-child { margin-top: 26px; }
+  .pg ul.tight { padding-left: 18px; margin: 6px 0; max-width: 860px; }
+  .pg ul.tight li { margin: 5px 0; }
+  .minimap { height: 360px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #0d0d0e; }
+  .mk.mini { width: 20px; height: 20px; font-size: 10px; }
+  .lots { display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px; margin-top: 12px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .chip2 { background: var(--surface-3); border: 1px solid #55575d; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 600; }
+  .callout { border-left: 3px solid var(--accent); background: var(--surface-1); padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 14px 0 0; }
+  .oc { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+  .oc-tier { text-align: center; }
+  .oc-label { font-size: 10.5px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 6px; }
+  .oc-row { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+  .oc-node { display: inline-flex; flex-direction: column; align-items: center; background: var(--surface-2); border: 1px dashed #7d7f86; border-radius: 14px; padding: 4px 11px; font-size: 12px; font-weight: 600; line-height: 1.25; }
+  .oc-node.pub { background: var(--surface-3); border: 1px solid #55575d; }
+  .oc-node.client { border: 2px solid var(--c); background: var(--surface-3); font-size: 13px; padding: 6px 16px; }
+  .oc-node small { font-weight: 400; font-size: 10.5px; color: var(--text-secondary); }
+  .oc-groups { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .oc-group { border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; background: #1d1e21; flex: 1 1 180px; }
+  .oc-gt { font-size: 11px; color: var(--text-secondary); margin-bottom: 6px; }
+  .oc-link { display: flex; flex-direction: column; align-items: center; height: 34px; justify-content: center; position: relative; }
+  .oc-link::before { content: ""; position: absolute; top: 2px; bottom: 2px; left: 50%; width: 1px; background: #55575d; }
+  .oc-link span { position: relative; background: var(--surface-1); padding: 0 8px; font-size: 10.5px; color: var(--text-tertiary); }
+  .oc-key { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; opacity: .8; }
+  .oc-key .oc-node { font-size: 10.5px; font-weight: 400; padding: 2px 8px; }
+  @media (max-width: 1100px) { .cl-grid { grid-template-columns: 1fr; } .lots { grid-template-columns: 1fr; } }
   .seg { display: inline-flex; background: var(--surface-2); border: 1px solid var(--border); border-radius: 7px; padding: 2px; margin-bottom: 10px; }
   .seg button { background: none; border: 0; border-radius: 5px; padding: 4px 12px; cursor: pointer; font-size: 12px; color: var(--text-secondary); }
   .seg button[aria-pressed=true] { background: var(--surface-3); color: var(--text-primary); }
@@ -279,9 +312,12 @@
   <nav class="tabs" role="tablist" aria-label="Dashboard sections">
     <span class="brand">UK Infrastructure</span>
     <button role="tab" data-view="map" aria-selected="true">Projects map</button>
-    <button role="tab" data-view="alliances" aria-selected="false">Alliances</button>
+    <button role="tab" data-view="enterprise" aria-selected="false">Enterprise</button>
     <button role="tab" data-view="orgs" aria-selected="false">Organisations</button>
     <button role="tab" data-view="strategy" aria-selected="false">Strategy &amp; policy</button>
+    <span class="sep" aria-hidden="true"></span><span class="brand" style="margin:0 6px 0 0">Clients</span>
+    <button role="tab" data-view="sw" aria-selected="false">Scottish Water</button>
+    <button role="tab" data-view="ng" aria-selected="false">National Grid</button>
   </nav>
   <header>
     <h1 id="page-title">Projects map</h1>
@@ -374,6 +410,7 @@
 <script src="data/alliances.js"></script>
 <script src="data/organisations.js"></script>
 <script src="data/strategies.js"></script>
+<script src="data/clients.js"></script>
 <script>
 (() => {
   const TYPES = window.INFRA_TYPES, P = window.PROJECTS;

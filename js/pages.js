@@ -19,7 +19,7 @@
   const links = refs => (refs && refs.length)
     ? `<div class="links">${refs.map(r => `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a>`).join("")}</div>`
     : `<div class="links"><span class="todo">sources to add</span></div>`;
-  const draft = (what) => `<div class="draft">⚠️ <div><b>Outline draft.</b> ${what} Items tagged <span class="todo">to research</span> / <span class="todo">verify</span> / <span class="todo">TBC</span> are placeholders still to be researched and sourced.</div></div>`;
+  const draft = (what) => `<div class="draft">⚠️ <div><b>Partly verified.</b> ${what} Items tagged <span class="todo">to research</span> / <span class="todo">verify</span> / <span class="todo">TBC</span> are placeholders still to be researched and sourced.</div></div>`;
   const sectorDots = arr => (arr || []).map(k => TYPES[k] ? `<span title="${esc(TYPES[k].label)}"><span class="sector-dot" style="background:${TYPES[k].color}"></span>${esc(TYPES[k].label)}</span>` : "").join(" &nbsp;");
 
   /* projects in the dashboard linked to an org group */
@@ -29,7 +29,7 @@
   function renderAlliances() {
     const A = window.ALLIANCES, p13 = A.project13;
     return `<div class="pg">
-      ${draft("This page is a first-pass outline using Project 13 as the primary reference; it has not yet been checked line-by-line against Project 13 publications.")}
+      ${draft("Pillar names, roles, adopters and example members were checked against published sources in December 2026. The one-line pillar descriptions are still paraphrases, because the Project 13 site blocks automated access.")}
 
       <h2>What is Project 13?${verifyTag(p13.verify)}</h2>
       <p>${esc(p13.summary)}</p>
@@ -48,7 +48,7 @@
         <tbody>${A.models.rows.map(r => `<tr><td><b>${esc(r.label)}</b></td>${r.cells.map(c => `<td>${mark(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>
       <p class="muted" style="font-size:12px;margin-top:6px">${mark(A.models.note)}</p>
 
-      <h2>Examples in UK infrastructure</h2>
+      <h2>Enterprises & alliances in UK infrastructure</h2>
       <div class="grid">${A.examples.map(x => {
         const t = TYPES[x.sector];
         const projs = x.projects.filter(id => byId[id]);
@@ -59,7 +59,7 @@
           <div><span class="muted">Owner:</span> ${mark(x.owner)}</div>
           <div><span class="muted">Members:</span> ${mark(x.members)}</div>
           <div><span class="muted">Project 13:</span> ${mark(x.p13)}</div>
-          ${projs.length ? `<div class="actions">${projs.map(id => `<button class="btn" data-project="${id}">📍 ${esc(byId[id].name)}</button>`).join("")}</div>` : ""}
+          ${(projs.length || x.client) ? `<div class="actions">${x.client ? `<button class="btn" data-view-link="${x.client}">Full client page →</button>` : ""}${projs.map(id => `<button class="btn" data-project="${id}">📍 ${esc(byId[id].name)}</button>`).join("")}</div>` : ""}
           ${links(x.refs)}
         </div>`;
       }).join("")}</div>
@@ -227,7 +227,7 @@
         <h3 style="margin:2px 0 6px">${esc(o.name)}</h3>
         <div class="muted" style="font-size:12px">${mark(o.role)}</div>
         <div style="margin-top:8px;font-size:12px">${sectorDots(o.sectors) || '<span class="muted">Cross-sector</span>'}</div>
-        <div style="margin-top:8px;font-size:12px"><span class="muted">Size:</span> ${mark(o.size)} &nbsp; <span class="muted">Pipeline:</span> ${mark(o.pipeline)}</div>
+        <div style="margin-top:8px;font-size:12px"><span class="muted">Size:</span> ${mark(o.size)} &nbsp; <span class="muted">Pipeline:</span> ${mark(o.pipeline)}${o.src ? ` <a href="${esc(o.src.url)}" target="_blank" rel="noopener" title="${esc(o.src.title)}" style="font-size:11px">source ↗</a>` : ""}</div>
         ${group("Sponsored / owned by", rel("sponsors", "in"))}
         ${group("Sponsors / owns", rel("sponsors", "out"))}
         ${group("Regulated by", [...rel("regulates", "in"), ...rel("consents", "in")])}
@@ -281,7 +281,7 @@
               <td>${mark(o.role)}</td>
               <td style="font-size:12px">${sectorDots(o.sectors) || '<span class="muted">Cross-sector</span>'}</td>
               <td>${mark(o.size)}</td>
-              <td>${mark(o.pipeline)}</td>
+              <td>${mark(o.pipeline)}${o.src ? ` <a href="${esc(o.src.url)}" target="_blank" rel="noopener" title="${esc(o.src.title)}" style="font-size:11px">source ↗</a>` : ""}</td>
               <td>${projs.length
                 ? `<button class="btn" data-org="${esc(o.group)}">📍 ${projs.length} project${projs.length > 1 ? "s" : ""} on map</button>
                    <div class="muted" style="font-size:11px;margin-top:4px">${projs.slice(0, 4).map(p => esc(p.name)).join("; ")}${projs.length > 4 ? "…" : ""}</div>`
@@ -293,7 +293,7 @@
 
   function renderOrgs() {
     return `<div class="pg ${orgState.view === "diagram" ? "wide" : ""}">
-      ${draft("Roles are summarised; size, value and pipeline figures have not yet been captured.")}
+      ${draft("Size and pipeline figures were added in December 2026 where a source was found (see the source links); the rest are still TBC.")}
       <div class="seg" id="org-view" role="tablist" aria-label="Organisation view">
         <button data-oview="diagram" aria-pressed="${orgState.view === "diagram"}">◇ Diagram</button>
         <button data-oview="list" aria-pressed="${orgState.view === "list"}">☰ List</button>
@@ -315,7 +315,7 @@
     const TH = window.STRATEGY_THEMES, S = window.STRATEGIES;
     const themes = Object.entries(TH).filter(([k]) => stratState.theme === "all" || stratState.theme === k);
     return `<div class="pg">
-      ${draft("Entries list the key documents with links; the 'what it means for the industry' analysis is mostly still to be written.")}
+      ${draft("Dates, status and headline figures were checked against sources in December 2026. Fast-moving items (Thames Water, the Railways Bill, water reform) will date quickly.")}
       <div class="pillbar" id="strat-themes">
         <button data-theme="all" aria-pressed="${stratState.theme === "all"}">All (${S.length})</button>
         ${Object.entries(TH).map(([k, t]) => `<button data-theme="${k}" aria-pressed="${stratState.theme === k}"><span class="sector-dot" style="background:${t.color}"></span>${esc(t.label)} (${S.filter(s => s.theme === k).length})</button>`).join("")}
@@ -351,19 +351,129 @@
     </div>`;
   }
 
+  /* ───────────────────────── Client focus pages ───────────────────────── */
+  const STATUS_LABEL = { ongoing: "Ongoing", planned: "Planned", completed: "Completed", cancelled: "Cancelled" };
+  let miniMap = null;
+
+  function renderClient(key) {
+    const C = window.CLIENTS[key], E = C.enterprise;
+    const cite = c => (c && c.length) ? `<sup class="cite">${c.map(n => { const r = C.refs[n - 1]; return r ? `<a href="${esc(r.url)}" target="_blank" rel="noopener" title="${esc(r.title)}">[${n}]</a>` : ""; }).join("")}</sup>` : "";
+    const line = it => `${mark(it.text)}${verifyTag(it.verify)} ${cite(it.c)}`;
+    const projs = projectsFor(C.orgGroup).sort((a, b) => (a.start ?? 9999) - (b.start ?? 9999));
+    const count = s => projs.filter(p => p.status === s).length;
+
+    const diagram = `<div class="oc">${C.diagram.map((t, i) => `
+      ${i ? `<div class="oc-link"><span>${esc(C.diagram[i - 1].link || "")}</span></div>` : ""}
+      <div class="oc-tier">
+        <div class="oc-label">${esc(t.label)}</div>
+        ${t.nodes ? `<div class="oc-row">${t.nodes.map(n => `<span class="oc-node ${n.client ? "client" : ""} ${n.pub ? "pub" : ""}" ${n.client ? `style="--c:${C.color}"` : ""}>${esc(n.name)}${n.note ? `<small>${esc(n.note)}</small>` : ""}</span>`).join("")}</div>` : ""}
+        ${t.groups ? `<div class="oc-groups">${t.groups.map(g => `<div class="oc-group"><div class="oc-gt">${esc(g.title)}</div><div class="oc-row">${g.nodes.map(n => `<span class="oc-node">${esc(n.name)}</span>`).join("")}</div></div>`).join("")}</div>` : ""}
+      </div>`).join("")}
+      <div class="oc-key"><span class="oc-node pub">Public body</span><span class="oc-node">Company / partner</span></div></div>`;
+
+    return `<div class="pg wide">
+      <div class="facts-row">${C.facts.map(f => `<div class="card fact-card"><div class="k">${esc(f.label)}</div><div class="fv">${esc(f.value)} ${cite(f.c)}</div>${f.note ? `<div class="muted fn">${esc(f.note)}</div>` : ""}</div>`).join("")}</div>
+
+      <div class="cl-grid">
+        <section>
+          <h2>Overview</h2>
+          ${C.about.map(a => `<p>${line(a)}</p>`).join("")}
+          <h2>${esc(C.programme.title)}</h2>
+          <ul class="tight">${C.programme.items.map(it => `<li>${line(it)}</li>`).join("")}</ul>
+        </section>
+        <section>
+          <h2>Projects on the map <span class="muted" style="font-weight:400;font-size:12px">— ${projs.length} · ${count("ongoing")} ongoing · ${count("planned")} planned · ${count("completed")} completed</span></h2>
+          <div id="minimap" class="minimap" aria-label="Map of ${esc(C.name)} projects"></div>
+          <div class="actions" style="margin:8px 0"><button class="btn" data-org="${esc(C.orgGroup)}">📍 Open all ${projs.length} on the main map</button></div>
+        </section>
+      </div>
+
+      <h2>${esc(E.name)} <span class="pill-kind" style="margin-left:6px">${esc(E.model)}</span></h2>
+      <div class="cl-grid">
+        <section>
+          <p>${mark(E.summary)} ${cite(E.c)}</p>
+          <div class="lots">${E.lots.map(l => `<div class="card"><div class="k">${esc(l.role)}</div><div class="chips">${l.members.map(m => `<span class="chip2">${esc(m.name)}</span>`).join("")}</div></div>`).join("")}</div>
+          <h3 style="margin-top:16px">How it works</h3>
+          <ul class="tight">${E.features.map(it => `<li>${line(it)}</li>`).join("")}</ul>
+          ${E.pilot ? `<p class="callout">${line(E.pilot)}</p>` : ""}
+          <h3 style="margin-top:16px">Timeline</h3>
+          <ul class="horizon">${E.timeline.map(t => `<li style="--c:${C.color}"><span class="when">${esc(t.date)}</span>${esc(t.text)} ${cite(t.c)}</li>`).join("")}</ul>
+        </section>
+        <section>
+          <h3>Who's who</h3>
+          ${diagram}
+        </section>
+      </div>
+
+      ${E.projects ? `<h2>${esc(E.projects.title)} ${cite(E.projects.c)}</h2>
+        <table class="tbl"><thead><tr><th>Project</th><th style="width:140px">Status</th><th style="width:170px">Timeframe</th><th style="width:150px"></th></tr></thead><tbody>
+        ${E.projects.rows.map(r => { const p = byId[r.id]; return `<tr><td><b>${mark(r.name)}</b></td>
+          <td>${p ? esc(STATUS_LABEL[p.status]) : '<span class="muted">Not yet on map</span>'}</td>
+          <td>${p ? `${p.start ?? "TBC"}–${p.end ?? "TBC"}` : '<span class="todo">TBC</span>'}</td>
+          <td>${p ? `<button class="btn" data-project="${p.id}">📍 View on map</button>` : ""}</td></tr>`; }).join("")}
+        </tbody></table><p class="muted" style="font-size:12px;margin-top:6px">${esc(E.projects.note)}</p>` : ""}
+
+      <h2>All ${esc(C.name)} projects in this dashboard</h2>
+      <table class="tbl"><thead><tr><th>Project</th><th style="width:110px">Status</th><th style="width:120px">Timeframe</th><th>Cost</th><th style="width:170px">Programme</th><th style="width:60px"></th></tr></thead><tbody>
+        ${projs.map(p => `<tr><td><b>${esc(p.name)}</b><div class="muted" style="font-size:12px">${esc(p.region)}</div></td>
+          <td>${esc(STATUS_LABEL[p.status])}</td><td>${p.start ?? "TBC"}–${p.end ?? "TBC"}</td>
+          <td style="font-size:12px">${esc(p.cost)}</td><td style="font-size:12px">${esc(p.programme || "—")}</td>
+          <td><button class="btn" data-project="${p.id}" title="View on map">📍</button></td></tr>`).join("")}
+      </tbody></table>
+
+      <h2>Other delivery frameworks</h2>
+      <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(340px,1fr))">${C.frameworks.map(f => `<div class="card"><h3>${esc(f.name)}${verifyTag(f.verify)}</h3>
+        <div class="muted" style="margin-bottom:6px">${esc(f.text)} ${cite(f.c)}</div><div><span class="muted">Partners:</span> ${mark(f.partners)}</div></div>`).join("")}</div>
+
+      <div class="cl-grid" style="margin-top:8px">
+        <section><h2>Sources</h2>
+          <ul class="refs">${C.refs.map((r, i) => `<li><span class="num">[${i + 1}]</span><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a><span class="kind">${esc(r.kind)}</span></li>`).join("")}</ul></section>
+        <section><h2>Still to research</h2><ul class="tight">${C.todo.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+          <div class="actions" style="margin-top:10px"><button class="btn" data-view-link="enterprise">Enterprise models explained →</button><button class="btn" data-view-link="orgs">Organisation diagram →</button></div></section>
+      </div>
+    </div>`;
+  }
+
+  function drawMiniMap(key) {
+    const C = window.CLIENTS[key], el = $("#minimap");
+    if (miniMap) { miniMap.remove(); miniMap = null; }
+    if (!el || !window.L) return;
+    const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/";
+    miniMap = L.map(el, { zoomControl: true, attributionControl: true, scrollWheelZoom: false, minZoom: 4, maxZoom: 13 });
+    L.tileLayer(ESRI + "World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16, attribution: "Basemap © Esri" }).addTo(miniMap);
+    const all = L.featureGroup().addTo(miniMap);
+    projectsFor(C.orgGroup).forEach(p => {
+      const t = TYPES[p.type], dashed = p.status === "planned" || p.status === "cancelled";
+      const g = L.featureGroup().addTo(all);
+      (p.paths || []).forEach(path => L.polyline(path, { color: t.color, weight: 3, opacity: p.status === "completed" ? .45 : .9, dashArray: dashed ? "6 7" : null }).addTo(g));
+      L.marker(p.point, { title: p.name, icon: L.divIcon({ className: "", iconSize: [20, 20], iconAnchor: [10, 10],
+        html: `<div class="mk mini ${p.status}" style="--c:${t.color}">${t.short}</div>` }) }).addTo(g);
+      g.bindTooltip(`<b>${esc(p.name)}</b><div class="meta">${esc(STATUS_LABEL[p.status])} · ${p.start ?? "TBC"}–${p.end ?? "TBC"} · click to open</div>`, { className: "tt", direction: "top", offset: [0, -10] });
+      g.on("click", () => { show("map"); setTimeout(() => window.Dashboard.showProject(p.id), 60); });
+    });
+    const b = all.getBounds();
+    miniMap.fitBounds(b.isValid() ? b.pad(0.08) : C.mapBounds);
+  }
+
   /* ───────────────────────── Router ───────────────────────── */
-  const VIEWS = { alliances: renderAlliances, orgs: renderOrgs, strategy: renderStrategy };
+  const VIEWS = { enterprise: renderAlliances, orgs: renderOrgs, strategy: renderStrategy,
+                  sw: () => renderClient("sw"), ng: () => renderClient("ng") };
+  const ALIAS = { alliances: "enterprise" };
   /* header title + subtitle per tab */
   const META = {
     map:       ["Projects map", "Past, ongoing and upcoming major public infrastructure · every fact linked to a source"],
-    alliances: [window.ALLIANCES.intro.title, window.ALLIANCES.intro.lede],
+    enterprise: [window.ALLIANCES.intro.title, window.ALLIANCES.intro.lede],
+    sw:        [window.CLIENTS.sw.title, window.CLIENTS.sw.sub],
+    ng:        [window.CLIENTS.ng.title, window.CLIENTS.ng.sub],
     orgs:      ["Key organisations", "Who sets policy, regulates, owns and builds UK infrastructure — and which mapped projects each is involved in"],
     strategy:  ["Strategy, policy & regulation", "Strategies, legislation and regulatory settlements shaping what gets built next"]
   };
   const app = $(".app"), page = $("#page");
 
   function show(view) {
+    view = ALIAS[view] || view;
     if (!VIEWS[view] && view !== "map") view = "map";
+    if (miniMap) { miniMap.remove(); miniMap = null; }
     document.querySelectorAll(".tabs [data-view]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.view === view)));
     const [t, sub] = META[view];
     $("#page-title").textContent = t; $("#page-sub").textContent = sub; $("#page-sub").title = sub;
@@ -378,7 +488,10 @@
     if (location.hash.slice(1) !== view) history.replaceState(null, "", "#" + view);
   }
   function rerender(view) { const top = page.scrollTop; page.innerHTML = VIEWS[view](); page.scrollTop = top; after(view); }
-  function after(view) { if (view === "orgs" && orgState.view === "diagram") drawOrgDiagram(); }
+  function after(view) {
+    if (view === "orgs" && orgState.view === "diagram") drawOrgDiagram();
+    if (view === "sw" || view === "ng") drawMiniMap(view);
+  }
   let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (!page.hidden && $("#orgdiag")) drawOrgDiagram(); }, 150); });
 
   document.querySelector(".tabs").addEventListener("click", e => {
@@ -387,6 +500,8 @@
   page.addEventListener("click", e => {
     const org = e.target.closest("[data-org]");
     if (org) { show("map"); setTimeout(() => window.Dashboard.showOrg(org.dataset.org), 60); return; }
+    const vl = e.target.closest("[data-view-link]");
+    if (vl) { show(vl.dataset.viewLink); return; }
     const pr = e.target.closest("[data-project]");
     if (pr) { show("map"); setTimeout(() => window.Dashboard.showProject(pr.dataset.project), 60); return; }
     const cat = e.target.closest("#org-cats [data-cat]");

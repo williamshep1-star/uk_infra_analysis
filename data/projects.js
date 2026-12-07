@@ -23,7 +23,7 @@
  * Statuses/dates move — always check the linked source before relying on them.
  */
 
-window.DATA_REVIEWED = "December 2026 (statuses based on public information to mid-2026 — verify via sources)";
+window.DATA_REVIEWED = "December 2026";
 
 window.INFRA_TYPES = {
   rail:     { label: "Rail & transit",     short: "R", color: "#338ced" },
@@ -42,9 +42,9 @@ window.PROJECTS = [
     id: "hs2-phase1",
     name: "HS2 Phase One (London – Birmingham)",
     type: "rail", status: "ongoing", region: "England — London, South East, Midlands",
-    start: 2020, end: null, approx: true,
-    dates: "Main civils construction began Sept 2020. Original opening window 2029–2033; government confirmed in 2025 that 2033 would not be met and a revised schedule is being set.",
-    cost: "Last published estimate £45–54bn (2019 prices); being re-baselined",
+    start: 2020, end: 2039, approx: true,
+    dates: "Main civils construction began Sept 2020. Original opening window 2029–2033. The reset of 19 May 2026 moved first passenger services to 2036–2039, with the full scheme to Handsacre Junction in 2040–2043.",
+    cost: "£87.7bn–£102.7bn (May 2026 reset); HS2 Ltd target £93.2bn",
     summary: "New high-speed railway between London Euston and Birmingham Curzon Street, with major interchange stations at Old Oak Common (west London) and near Birmingham Airport. Phase 2 north of Birmingham was cancelled in October 2023.",
     provides: [
       "c.225 km (140 mi) of new high-speed line",
@@ -69,6 +69,7 @@ window.PROJECTS = [
       [52.505, -1.78], [52.62, -1.80], [52.73, -1.83]
     ]],
     refs: [
+      { title: "HS2 six-monthly report to Parliament, May 2026", url: "https://data.parliament.uk/DepositedPapers/Files/DEP2026-0345/HS2_Parliamentary_Report_May_2026.pdf", kind: "gov" },
       { title: "HS2 Ltd — official site", url: "https://www.hs2.org.uk/", kind: "official" },
       { title: "High Speed Two Ltd — GOV.UK", url: "https://www.gov.uk/government/organisations/high-speed-two-limited", kind: "gov" },
       { title: "High Speed 2 — Wikipedia", url: "https://en.wikipedia.org/wiki/High_Speed_2", kind: "wiki" }
@@ -601,8 +602,8 @@ window.PROJECTS = [
     name: "Hinkley Point C nuclear power station",
     type: "energy", status: "ongoing", region: "England — Somerset",
     start: 2017, end: 2031, approx: true,
-    dates: "Construction began 2017 (first nuclear concrete 2018/19). EDF's latest base case puts Unit 1 operation around 2030, with a range to 2031.",
-    cost: "£31–35bn (2015 prices), EDF estimate Jan 2024",
+    dates: "Construction began 2017 (first nuclear concrete 2018/19). EDF confirmed in February 2026 that Unit 1 is due to start up in 2030.",
+    cost: "£35bn (2015 prices), EDF estimate February 2026",
     summary: "Two-reactor EPR nuclear power station, the first new nuclear plant built in the UK in a generation.",
     provides: ["3.2 GW of low-carbon electricity", "Power for c. 6 million homes (c. 7% of UK electricity)", "60-year design life"],
     involved: [
@@ -614,6 +615,7 @@ window.PROJECTS = [
     ],
     point: [51.2089, -3.1312],
     refs: [
+      { title: "New Civil Engineer — Hinkley Point C cost climbs to £35bn (Feb 2026)", url: "https://www.newcivilengineer.com/latest/hinkley-point-cs-cost-climbs-to-35bn-with-confirmation-unit-1-will-power-up-in-2030-20-02-2026/", kind: "other" },
       { title: "EDF — Hinkley Point C", url: "https://www.edfenergy.com/energy/nuclear-new-build-projects/hinkley-point-c", kind: "official" },
       { title: "Hinkley Point C nuclear power station — Wikipedia", url: "https://en.wikipedia.org/wiki/Hinkley_Point_C_nuclear_power_station", kind: "wiki" }
     ]
@@ -623,8 +625,8 @@ window.PROJECTS = [
     name: "Sizewell C nuclear power station",
     type: "energy", status: "ongoing", region: "England — Suffolk",
     start: 2025, end: null, approx: true,
-    dates: "Development consent July 2022; Final Investment Decision July 2025. Operation expected in the late 2030s.",
-    cost: "c. £38bn (at FID, 2025)",
+    dates: "Development consent July 2022; Final Investment Decision July 2025. Baseline completion July 2039; a later estimate gives a range of 2039–2043.",
+    cost: "£38.2bn baseline (at FID, 2025); later range £40.5bn–£47.7bn",
     summary: "Twin-EPR nuclear power station replicating the Hinkley Point C design, financed via the Regulated Asset Base (RAB) model.",
     provides: ["3.2 GW of low-carbon electricity", "Power for around 6 million homes", "Around 7% of the UK's electricity needs"],
     involved: [
@@ -636,6 +638,7 @@ window.PROJECTS = [
     ],
     point: [52.2147, 1.6197],
     refs: [
+      { title: "NAO — Sizewell C (May 2026)", url: "https://www.nao.org.uk/wp-content/uploads/2026/05/sizewell-c.pdf", kind: "gov" },
       { title: "Sizewell C — official site", url: "https://www.sizewellc.com/", kind: "official" },
       { title: "Sizewell C nuclear power station — Wikipedia", url: "https://en.wikipedia.org/wiki/Sizewell_C_nuclear_power_station", kind: "wiki" }
     ]
@@ -1077,6 +1080,8 @@ window.PROJECTS = [
     ],
     involved: [
       { name: "National Grid Electricity Transmission", role: "Applicant / developer" },
+      { name: "Great Grid Partnership — AECOM Arup JV, WSP (design & consenting)", role: "GGP design & consenting partners" },
+      { name: "Great Grid Partnership — Laing O'Rourke, Morgan Sindall Infrastructure, Morrison Energy Services, Murphy, Omexom / Taylor Woodrow (OTW)", role: "GGP construction partners (allocation by project not published)" },
       { name: "Planning Inspectorate", role: "Examining authority" },
       { name: "DESNZ (Secretary of State)", role: "Decision maker" },
       { name: "Ofgem", role: "Regulator (ASTI funding)" }
@@ -1086,7 +1091,8 @@ window.PROJECTS = [
     refs: [
       { title: "Planning Inspectorate — Norwich to Tilbury (EN020027)", url: "https://national-infrastructure-consenting.planninginspectorate.gov.uk/projects/EN020027", kind: "gov" },
       { title: "National Grid — Norwich to Tilbury", url: "https://www.nationalgrid.com/electricity-transmission/network-and-infrastructure/infrastructure-projects/norwich-to-tilbury", kind: "official" },
-      { title: "National Grid — planning application accepted", url: "https://www.nationalgrid.com/norwich-tilbury-planning-application-accepted-key-energy-milestone", kind: "official" }
+      { title: "National Grid — planning application accepted", url: "https://www.nationalgrid.com/norwich-tilbury-planning-application-accepted-key-energy-milestone", kind: "official" },
+      { title: "AECOM — Great Grid Partnership (the nine initial projects)", url: "https://aecom.com/projects/great-grid-partnership-enabling-the-uks-energy-transition/", kind: "other" }
     ]
   },
   {
@@ -1181,6 +1187,8 @@ window.PROJECTS = [
     provides: ["c. 90 km of new 400 kV overhead line", "New Birkhill Wood substation", "North–south capacity for offshore wind landing in the Humber region"],
     involved: [
       { name: "National Grid Electricity Transmission", role: "Applicant / developer" },
+      { name: "Great Grid Partnership — AECOM Arup JV, WSP (design & consenting)", role: "GGP design & consenting partners" },
+      { name: "Great Grid Partnership — Laing O'Rourke, Morgan Sindall Infrastructure, Morrison Energy Services, Murphy, Omexom / Taylor Woodrow (OTW)", role: "GGP construction partners (allocation by project not published)" },
       { name: "Planning Inspectorate", role: "Examining authority" }
     ],
     point: [53.55, -0.62],
@@ -1188,7 +1196,8 @@ window.PROJECTS = [
     refs: [
       { title: "Planning Inspectorate — North Humber to High Marnham (EN020034)", url: "https://national-infrastructure-consenting.planninginspectorate.gov.uk/projects/EN020034", kind: "gov" },
       { title: "Planning Inspectorate — Adequacy of Consultation report", url: "https://nsip-documents.planninginspectorate.gov.uk/published-documents/EN020034-000128-Adequacy%20of%20Consultation%20Report.pdf", kind: "gov" },
-      { title: "National Grid — Project background document (2023)", url: "https://www.nationalgrid.com/document/348931/download", kind: "official" }
+      { title: "National Grid — Project background document (2023)", url: "https://www.nationalgrid.com/document/348931/download", kind: "official" },
+      { title: "AECOM — Great Grid Partnership (the nine initial projects)", url: "https://aecom.com/projects/great-grid-partnership-enabling-the-uks-energy-transition/", kind: "other" }
     ]
   },
   {
@@ -1202,14 +1211,17 @@ window.PROJECTS = [
     summary: "Proposed new c. 140 km 400 kV line from a new Grimsby West substation through Lincolnshire to a new substation in the Walpole area of Norfolk, with new substations to connect offshore wind farms.",
     provides: ["New 400 kV overhead line through Lincolnshire", "New substations at Grimsby West, Walpole and intermediate connection points", "Grid capacity for offshore wind landing on the Lincolnshire coast"],
     involved: [
-      { name: "National Grid Electricity Transmission", role: "Developer" }
+      { name: "National Grid Electricity Transmission", role: "Developer" },
+      { name: "Great Grid Partnership — AECOM Arup JV, WSP (design & consenting)", role: "GGP design & consenting partners" },
+      { name: "Great Grid Partnership — Laing O'Rourke, Morgan Sindall Infrastructure, Morrison Energy Services, Murphy, Omexom / Taylor Woodrow (OTW)", role: "GGP construction partners (allocation by project not published)" }
     ],
     point: [53.15, 0.05],
     paths: [[[53.55, -0.15], [53.35, 0.05], [53.15, 0.10], [52.95, 0.05], [52.73, 0.20]]],
     refs: [
       { title: "Planning Inspectorate — Grimsby to Walpole (EN020036)", url: "https://national-infrastructure-consenting.planninginspectorate.gov.uk/projects/EN020036", kind: "gov" },
       { title: "National Grid community newsletter — Stage 2 consultation", url: "https://www.burghlemarsh-tc.gov.uk/wp-content/uploads/Grimsby-to-Walpole-Community-newletter-consulation-2.pdf", kind: "official" },
-      { title: "Holmes & Hills — Great Grid Upgrade: Grimsby to Walpole", url: "https://www.holmes-hills.co.uk/news/2024/september/great-grid-upgrade-grimsby-to-walpole/", kind: "other" }
+      { title: "Holmes & Hills — Great Grid Upgrade: Grimsby to Walpole", url: "https://www.holmes-hills.co.uk/news/2024/september/great-grid-upgrade-grimsby-to-walpole/", kind: "other" },
+      { title: "AECOM — Great Grid Partnership (the nine initial projects)", url: "https://aecom.com/projects/great-grid-partnership-enabling-the-uks-energy-transition/", kind: "other" }
     ]
   },
   {
@@ -1263,9 +1275,9 @@ window.PROJECTS = [
     type: "water", status: "planned", region: "Scotland — nationwide (marker indicative)",
     programme: "Scottish Water",
     start: 2027, end: 2033,
-    dates: "Business plan published early 2026; WICS Draft Determination June 2026 and Final Determination October 2026 set investment and charges for 2027–33.",
-    cost: "£13.4bn plan (c. £8.1bn capital expenditure)",
-    summary: "Scottish Water's next six-year regulatory period: maintenance and selective enhancement of pipes, treatment works and sewers across Scotland. A third of the programme will be delivered by a new long-term 'enterprise' model.",
+    dates: "Business plan published early 2026 (£13.4bn total, c. £8.1bn capital). WICS Final Determination published 12 November 2026. SR27 runs 1 April 2027 – 31 March 2033.",
+    cost: "£7.92bn investment allowed by WICS, 2024-25 prices (charges capped at CPI+2.5%)",
+    summary: "Scottish Water's next six-year regulatory period (SR27): maintenance and selective enhancement of pipes, treatment works and sewers across Scotland. About a third will be delivered by 'the Enterprise' (Delivery Vehicle 4) — a long-term partnership of two primary designers and five asset delivery partners.",
     provides: [
       "Renewal of water mains, treatment works and sewer networks",
       "Reduction of spills from storm overflows and improved river water quality",
@@ -1275,11 +1287,18 @@ window.PROJECTS = [
       { name: "Scottish Water", role: "Publicly owned water & wastewater utility" },
       { name: "Water Industry Commission for Scotland (WICS)", role: "Economic regulator" },
       { name: "Scottish Government", role: "Owner / sets ministerial objectives" },
-      { name: "Stantec", role: "Enterprise primary designer (preferred bidder)" },
-      { name: "M Group Water", role: "Enterprise asset delivery partner (preferred bidder)" }
+      { name: "Stantec", role: "Enterprise primary designer" },
+      { name: "AECOM", role: "Enterprise primary designer" },
+      { name: "M Group Water", role: "Enterprise asset delivery partner" },
+      { name: "Mott MacDonald Bentley", role: "Enterprise asset delivery partner" },
+      { name: "Farrans", role: "Enterprise asset delivery partner" },
+      { name: "WGM Engineering", role: "Enterprise asset delivery partner" },
+      { name: "Ross-Shire Engineering (RSE)", role: "Enterprise asset delivery partner" }
     ],
     point: [56.40, -3.90],
     refs: [
+      { title: "WICS — 2027–33 Final Determination (12 Nov 2026)", url: "https://wics.scot/latest/wics-publishes-2027-33-final-determination", kind: "gov" },
+      { title: "Scottish Water — confirms Enterprise preferred bidders (Dec 2025)", url: "https://www.scottishwater.co.uk/about-us/news-and-views/2025/12/181225-scottish-water-confirms-preferred-bidders", kind: "official" },
       { title: "New Civil Engineer — Scottish Water details £13.4bn business plan", url: "https://www.newcivilengineer.com/latest/scottish-water-details-13-4bn-business-plan-including-targeted-investments-in-assets-03-03-2026/", kind: "other" },
       { title: "Stantec — named preferred bidder for Scottish Water enterprise", url: "https://www.stantec.com/en/news/2026/scottish-water-names-stantec-preferred-bidder-deliver-multibillion-pound-transformation-water-wastewater-infrastructure", kind: "other" },
       { title: "Scottish Water — Wikipedia", url: "https://en.wikipedia.org/wiki/Scottish_Water", kind: "wiki" }
@@ -1497,7 +1516,12 @@ window.ORG_GROUPS = [
   { name: "Mott MacDonald",           match: /mott macdonald/i },
   { name: "WSP",                      match: /\bwsp\b/i },
   { name: "Thames Water",             match: /thames water/i },
-  { name: "Anglian Water",            match: /anglian water/i }
+  { name: "Anglian Water",            match: /anglian water/i },
+  { name: "M Group",                  match: /\bm group\b|morrison (water|energy|utility)/i },
+  { name: "Farrans",                  match: /farrans/i },
+  { name: "Ross-Shire Engineering (RSE)", match: /ross-shire|\brse\b/i },
+  { name: "WGM Engineering",          match: /\bwgm\b/i },
+  { name: "OTW (Omexom / Taylor Woodrow)", match: /omexom|taylor woodrow|\botw\b/i }
 ];
 
 window.GENERAL_SOURCES = [
